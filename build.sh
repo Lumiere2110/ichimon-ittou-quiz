@@ -10,6 +10,7 @@ H=$(md5sum questions.js | cut -c1-8)
   printf '<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%%}[hidden]{display:none!important}</style>\n'
   printf '<script src="questions.js?v=%s"></script>\n</head>\n<body>\n' "$H"
   cat "$1"
-  printf '\n</body>\n</html>\n'
+  # 左下に小さくリポジトリ名を出す
+  printf '\n<div id="repo-name-badge" aria-hidden="true" style="position:fixed;left:6px;bottom:4px;z-index:2147483647;font:11px/1.2 system-ui,sans-serif;color:#888;opacity:.7;pointer-events:none;user-select:none;letter-spacing:.02em">ichimon-ittou-quiz</div>\n</body>\n</html>\n'
 } > index.html
 echo "built index.html (questions.js?v=$H)"
